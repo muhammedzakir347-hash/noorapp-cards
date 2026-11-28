@@ -5,8 +5,15 @@ import type { Invitation } from "@/lib/supabase";
 import IslamicTemplate from "@/components/templates/IslamicTemplate";
 import IslamicPremiumTemplate from "@/components/templates/IslamicPremiumTemplate";
 import HinduTemplate from "@/components/templates/HinduTemplate";
+import HinduPremiumTemplate from "@/components/templates/HinduPremiumTemplate";
+import HinduCelestialTemplate from "@/components/templates/HinduCelestialTemplate";
+import MountainTemplate from "@/components/templates/MountainTemplate";
 import ChristianTemplate from "@/components/templates/ChristianTemplate";
 import ModernTemplate from "@/components/templates/ModernTemplate";
+
+// Cache invitation pages for 24 h — they rarely change after publishing.
+// This eliminates the ISR write storm that blew past the Hobby 200K limit.
+export const revalidate = 86400
 
 /* ── Supabase server fetch ─────────────────────────────────── */
 async function getInvitation(slug: string): Promise<Invitation | null> {
@@ -82,7 +89,7 @@ function renderTemplate(inv: Invitation) {
 
   const events = (data.events ?? []).map((ev) => ({
     ...ev,
-    date: new Date(ev.date),
+    date: new Date(ev.time && !ev.date.includes("T") ? `${ev.date}T${ev.time}` : ev.date),
   }));
 
   const shareUrl = `https://cards.noorapp.app/i/${inv.slug}`;
@@ -132,6 +139,39 @@ function renderTemplate(inv: Invitation) {
   };
 
   if (inv.style === "hindu") {
+    if (inv.template_id === "mountain") {
+      return (
+        <MountainTemplate
+          {...sharedProps}
+          groomFamily={data.groomFamily}
+          brideFamily={data.brideFamily}
+          musicUrl={data.musicUrl}
+          endTime={data.endTime}
+        />
+      );
+    }
+    if (inv.template_id === "hindu-premium") {
+      return (
+        <HinduPremiumTemplate
+          {...sharedProps}
+          groomFamily={data.groomFamily}
+          brideFamily={data.brideFamily}
+          musicUrl={data.musicUrl}
+          endTime={data.endTime}
+        />
+      );
+    }
+    if (inv.template_id === "hindu-celestial") {
+      return (
+        <HinduCelestialTemplate
+          {...sharedProps}
+          groomFamily={data.groomFamily}
+          brideFamily={data.brideFamily}
+          musicUrl={data.musicUrl}
+          endTime={data.endTime}
+        />
+      );
+    }
     return <HinduTemplate {...sharedProps} />;
   }
 

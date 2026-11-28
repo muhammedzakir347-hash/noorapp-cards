@@ -23,7 +23,9 @@ const FALLBACK_IDS: Record<string, string> = {
   madinah: 'SY8j_i2hVbc',
 }
 
-export const dynamic = 'force-dynamic'
+// No dynamic export — Next.js will use the fetch cache (revalidate: 3600 below).
+// Cache-Control on each response lets Vercel's CDN cache it too, so the
+// mobile app's repeated calls don't all hit a cold serverless function.
 
 export async function GET(request: NextRequest) {
   const channel = request.nextUrl.searchParams.get('channel') ?? ''
@@ -35,10 +37,14 @@ export async function GET(request: NextRequest) {
     )
   }
 
+  const CDN_CACHE = { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' }
+
   const apiKey = process.env.YOUTUBE_API_KEY
   if (!apiKey) {
-    // No key configured — return fallback so the client still has something usable
-    return Response.json({ videoId: FALLBACK_IDS[channel], channel, source: 'fallback' })
+    return Response.json(
+      { videoId: FALLBACK_IDS[channel], channel, source: 'fallback' },
+      { headers: CDN_CACHE },
+    )
   }
 
   try {
@@ -51,13 +57,13 @@ export async function GET(request: NextRequest) {
       `&maxResults=1` +
       `&key=${apiKey}`
 
-    // next.revalidate caches the upstream response for 1 hour on the server
     const res = await fetch(ytUrl, { next: { revalidate: 3600 } })
 
     if (!res.ok) {
       console.error(`[haramain] YouTube API error: ${res.status}`)
       return Response.json(
         { videoId: FALLBACK_IDS[channel], channel, source: 'fallback' },
+        { headers: CDN_CACHE },
       )
     }
 
@@ -67,15 +73,15 @@ export async function GET(request: NextRequest) {
 
     const videoId = data.items?.[0]?.id?.videoId ?? null
 
-    return Response.json({
-      videoId: videoId ?? FALLBACK_IDS[channel],
-      channel,
-      source: videoId ? 'live' : 'fallback',
-    })
+    return Response.json(
+      { videoId: videoId ?? FALLBACK_IDS[channel], channel, source: videoId ? 'live' : 'fallback' },
+      { headers: CDN_CACHE },
+    )
   } catch (err) {
     console.error('[haramain] Fetch failed:', err)
     return Response.json(
       { videoId: FALLBACK_IDS[channel], channel, source: 'fallback' },
+      { headers: CDN_CACHE },
     )
   }
 }
