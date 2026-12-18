@@ -5,6 +5,16 @@ import { NextResponse } from "next/server";
 // designed artifact exactly, Arabic text and inline script included.
 // Deliberately NOT linked from any nav/sitemap and marked noindex -- this
 // is personal content, not part of the NoorNews "News, Verified" site.
+//
+// Design pass (ui-ux-pro-max skill): the first version stacked six
+// infinite/continuous decorative animations at once (falling petals, a
+// 5-strand swaying floral vine, two swaying bouquet corners, a twinkling
+// crescent) -- directly against this skill's own "animate 1-2 key
+// elements max" / "infinite animation: don't use for decorative elements"
+// guidance, and the reason it read as cluttered rather than premium.
+// Stripped back to one deliberate motion element (the gate's tap hint)
+// plus a single one-time entrance stagger; real photos now carry the
+// visual richness instead of hand-drawn SVG decoration layered on top.
 export const dynamic = "force-static";
 
 const html = `<!doctype html>
@@ -55,48 +65,20 @@ const html = `<!doctype html>
   }
   h1,h2{margin:0}
 
-  .bokeh{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
-  .bokeh span{
-    position:absolute; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,250,240,.5) 0%, rgba(255,250,240,0) 70%);
-  }
-
-  .petals{position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden}
-  .petal{position:absolute; top:-8vh; width:18px; animation:fall linear infinite}
-  .petal svg{width:100%; height:100%; display:block}
-  @keyframes fall{
-    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0 }
-    8%{ opacity:.9 }
-    50%{ transform:translateY(55vh) translateX(26px) rotate(170deg) }
-    92%{ opacity:.9 }
-    100%{ transform:translateY(118vh) translateX(-18px) rotate(340deg); opacity:0 }
-  }
-
-  .motif-bg{position:fixed; top:46%; left:50%; width:min(140vw,900px); transform:translate(-50%,-50%);
-    z-index:0; opacity:.16; color:var(--gold); pointer-events:none}
-
   .stage{position:relative; z-index:1; width:min(94vw, 420px)}
 
-  .arch-frame{position:absolute; inset:0; z-index:0; pointer-events:none; color:var(--gold)}
-  .arch-frame svg{width:100%; height:100%; display:block; overflow:visible; transform-origin:50% 28%;
-    animation: archDawn 1.8s cubic-bezier(.2,.7,.25,1) both}
-  @keyframes archDawn{ from{ transform:scale(1.06); opacity:0 } to{ transform:scale(1); opacity:1 } }
-
-  .card{position:relative; z-index:1; padding:70px 28px 42px; text-align:center}
+  .card{position:relative; z-index:1; padding:48px 28px 42px; text-align:center}
 
   .bouquet{position:absolute; width:130px; z-index:2; pointer-events:none}
   .bouquet img{width:100%; height:auto; display:block; filter:drop-shadow(0 4px 10px rgba(74,56,44,.15))}
-  .bouquet.tr{top:-14px; right:-18px; transform-origin:85% 15%; animation:swayTR 6s ease-in-out infinite}
-  .bouquet.bl{bottom:-10px; left:-18px; transform-origin:85% 15%; animation:swayBL 6s ease-in-out infinite}
-  @keyframes swayTR{0%,100%{transform:rotate(0deg)} 50%{transform:rotate(2.2deg)}}
-  @keyframes swayBL{0%,100%{transform:scaleX(-1) scaleY(-1) rotate(0deg)} 50%{transform:scaleX(-1) scaleY(-1) rotate(2.2deg)}}
+  .bouquet.tr{top:-14px; right:-18px}
+  .bouquet.bl{bottom:-10px; left:-18px; transform:scaleX(-1) scaleY(-1)}
 
-  .reveal{opacity:0; transform:translateY(8px); animation:rise .9s cubic-bezier(.2,.7,.25,1) forwards}
+  .reveal{opacity:0; transform:translateY(8px); animation:rise .9s cubic-bezier(.2,.7,.25,1) forwards; animation-play-state:paused}
+  body.opened .reveal{ animation-play-state:running }
   @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
 
   .crescent{width:34px; margin:0 auto 10px; color:var(--gold)}
-  .crescent .spark{animation:twinkle 2.4s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:.35} 50%{opacity:1}}
 
   .photo-locket{width:74px; height:74px; margin:0 auto 10px; border-radius:50%; overflow:hidden; border:2px solid var(--gold); box-shadow:0 2px 10px rgba(74,56,44,.18)}
   .photo-locket img{width:100%; height:100%; object-fit:cover; display:block}
@@ -109,7 +91,7 @@ const html = `<!doctype html>
     transition:opacity .7s ease}
   .gate.closed{opacity:0; pointer-events:none}
   .gate-inner{text-align:center; padding:0 24px}
-  .gate-crescent{width:30px; margin:0 auto 14px; color:var(--gold); animation:twinkle 2.4s ease-in-out infinite}
+  .gate-crescent{width:30px; margin:0 auto 14px; color:var(--gold)}
   .gate-names{font-family:var(--font-serif); font-style:italic; font-size:22px; color:var(--ink); margin:0}
   .gate-tap{margin-top:12px; font-family:var(--font-body); font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); animation:tapPulse 1.8s ease-in-out infinite}
   @keyframes tapPulse{0%,100%{opacity:.55} 50%{opacity:1}}
@@ -118,9 +100,6 @@ const html = `<!doctype html>
     width:38px; height:38px; border-radius:50%; border:1px solid var(--gold); background:var(--cream); color:var(--ink);
     font-size:15px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .music-btn[aria-pressed="true"]{background:var(--gold); color:var(--cream)}
-
-  .reveal, .arch-frame svg, .petal, .garland .strand, .bouquet.tr, .bouquet.bl{ animation-play-state:paused }
-  body.opened .reveal, body.opened .arch-frame svg, body.opened .petal, body.opened .garland .strand, body.opened .bouquet.tr, body.opened .bouquet.bl{ animation-play-state:running }
 
   .eyebrow{font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--ink); line-height:1.6}
 
@@ -133,8 +112,8 @@ const html = `<!doctype html>
   .names .amp{display:block; font-family:var(--font-serif); font-style:italic; font-size:20px; color:var(--gold); margin:2px 0}
   .names .serif{display:block; font-family:var(--font-serif); font-weight:500; letter-spacing:1px; font-size:clamp(30px, 8vw, 38px); color:var(--ink)}
 
-  .hero-couple{width:min(78%, 220px); margin:18px auto 0}
-  .hero-couple img{width:100%; height:auto; display:block; filter:drop-shadow(0 6px 16px rgba(74,56,44,.18))}
+  .hero-couple{width:min(70%, 190px); margin:18px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 8px 20px rgba(74,56,44,.2)}
+  .hero-couple img{width:100%; height:auto; display:block; filter:sepia(.3) saturate(1.05) brightness(1.02)}
 
   .arabic-title{margin-top:24px; font-family:var(--font-arabic); font-size:28px; color:var(--ink); line-height:1.4}
 
@@ -163,15 +142,6 @@ const html = `<!doctype html>
 
   .note{margin-top:24px; font-family:var(--font-body); font-size:10.5px; letter-spacing:.3px; color:var(--ink); opacity:.55}
 
-  .garland{position:absolute; top:-26px; left:0; width:100%; z-index:3; pointer-events:none}
-  .garland svg{width:100%; height:auto; display:block}
-  .garland .strand{animation:sway 7.5s ease-in-out infinite}
-  .garland .strand:nth-child(2){animation-duration:9s; animation-delay:-1.5s}
-  .garland .strand:nth-child(3){animation-duration:10s; animation-delay:-3s}
-  .garland .strand:nth-child(4){animation-duration:8.3s; animation-delay:-2.2s}
-  .garland .strand:nth-child(5){animation-duration:8.8s; animation-delay:-4s}
-  @keyframes sway{0%,100%{transform:rotate(-1.6deg)} 50%{transform:rotate(1.6deg)}}
-
   .scratch{position:relative; width:136px; height:38px; margin:4px auto 0}
   .scratch .revealed{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-body); font-variant-numeric:tabular-nums; font-size:14px; font-weight:600; letter-spacing:.5px; color:var(--ink)}
   .scratch canvas{position:absolute; inset:0; width:100%; height:100%; border-radius:8px; touch-action:none; cursor:pointer}
@@ -183,12 +153,9 @@ const html = `<!doctype html>
 
   @media (prefers-reduced-motion: reduce){
     .reveal{ animation:none; opacity:1; transform:none }
-    .arch-frame svg{ animation:none; opacity:1; transform:none }
-    .petal{ display:none }
-    .bouquet.tr, .bouquet.bl, .crescent .spark, .garland .strand, .gate-crescent, .gate-tap{ animation:none }
-    .bouquet.bl{ transform:scaleX(-1) scaleY(-1) }
+    .gate-tap{ animation:none }
   }
-  @media (max-width:380px){ .card{ padding:60px 18px 34px } .details{ gap:16px } .bouquet{ width:110px } }
+  @media (max-width:380px){ .card{ padding:42px 18px 34px } .details{ gap:16px } .bouquet{ width:110px } }
 </style>
 </head>
 <body>
@@ -205,126 +172,8 @@ const html = `<!doctype html>
 <audio id="bg-music" loop preload="none" src="/assets/invite-music.mp3"></audio>
 <button class="music-btn" id="music-btn" type="button" aria-label="Toggle music" aria-pressed="false">&#9834;</button>
 
-<div class="bokeh" aria-hidden="true">
-  <span style="width:140px;height:140px; top:4%; left:62%"></span>
-  <span style="width:90px;height:90px; top:18%; left:8%"></span>
-  <span style="width:110px;height:110px; top:60%; left:80%"></span>
-  <span style="width:70px;height:70px; top:78%; left:20%"></span>
-</div>
-
-<div class="petals" aria-hidden="true">
-  <div class="petal" style="left:6%; width:15px; animation-duration:12s; animation-delay:-2s">
-    <svg viewBox="0 0 16 22" fill="#e7b6ab"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:18%; width:19px; animation-duration:15s; animation-delay:-7s">
-    <svg viewBox="0 0 16 22" fill="#e6c99a"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:30%; width:14px; animation-duration:9s; animation-delay:-1s">
-    <svg viewBox="0 0 16 22" fill="#fbf3e6"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:44%; width:21px; animation-duration:17s; animation-delay:-10s">
-    <svg viewBox="0 0 16 22" fill="#e7b6ab"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:58%; width:16px; animation-duration:13s; animation-delay:-4s">
-    <svg viewBox="0 0 16 22" fill="#aab593"><path d="M8 0C11 6 10 14 8 22C6 14 5 6 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:70%; width:18px; animation-duration:11s; animation-delay:-8s">
-    <svg viewBox="0 0 16 22" fill="#e6c99a"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:82%; width:17px; animation-duration:16s; animation-delay:-3s">
-    <svg viewBox="0 0 16 22" fill="#e7b6ab"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-  <div class="petal" style="left:93%; width:20px; animation-duration:10s; animation-delay:-6s">
-    <svg viewBox="0 0 16 22" fill="#fbf3e6"><path d="M8 0C13 5 15 11 8 22C1 11 3 5 8 0Z"/></svg>
-  </div>
-</div>
-
-<svg class="motif-bg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true">
-  <g transform="translate(100,100)">
-    <rect x="-55" y="-55" width="110" height="110" transform="rotate(0)"/>
-    <rect x="-55" y="-55" width="110" height="110" transform="rotate(45)"/>
-    <circle r="78"/>
-  </g>
-</svg>
-
 <main class="stage">
-  <div class="arch-frame" aria-hidden="true">
-    <svg viewBox="0 0 320 600" preserveAspectRatio="xMidYMin meet" fill="none" stroke="currentColor">
-      <path stroke-width="2.2" d="M14 600 L14 236
-        Q14 214 34 208 Q54 202 54 180 Q54 158 74 151 Q94 144 94 118 Q94 92 114 83 Q134 74 148 36
-        L160 14 L172 36 Q186 74 206 83 Q226 92 226 118 Q226 144 246 151 Q266 158 266 180
-        Q266 202 286 208 Q306 214 306 236 L306 600"/>
-      <path stroke-width="1" opacity=".55" d="M30 600 L30 240
-        Q30 222 46 217 Q62 212 62 193 Q62 174 78 168 Q94 162 94 140 Q94 118 110 110 Q126 102 136 68
-        L160 30 L184 68 Q194 102 210 110 Q226 118 226 140 Q226 162 242 168 Q258 174 258 193
-        Q258 212 274 217 Q290 222 290 240 L290 600"/>
-      <g transform="translate(160,30)" stroke-width="1">
-        <circle r="10" opacity=".7"/>
-        <path d="M-10 0h20M0 -10v20M-7 -7l14 14M-7 7l14 -14" opacity=".6"/>
-      </g>
-    </svg>
-  </div>
-
   <div class="card">
-    <div class="garland reveal" style="animation-delay:0s" aria-hidden="true">
-      <svg viewBox="0 0 320 140" fill="none">
-        <g class="strand" style="transform-origin:36px 0px">
-          <path d="M36 0C30 24 26 46 30 72" stroke="#9caf88" stroke-width="2" opacity=".7"/>
-          <ellipse cx="26" cy="34" rx="5" ry="2.2" fill="#aab593" transform="rotate(-25 26 34)"/>
-          <ellipse cx="32" cy="56" rx="5" ry="2.2" fill="#aab593" transform="rotate(20 32 56)"/>
-          <g transform="translate(30,72)">
-            <circle r="10" fill="#e7b6ab"/>
-            <circle cx="-5" cy="-4" r="8" fill="#eccbc0"/>
-            <circle cx="6" cy="-2" r="7" fill="#f3d9d1"/>
-            <circle r="4.2" fill="#fbf3e6"/>
-          </g>
-        </g>
-        <g class="strand" style="transform-origin:94px 0px">
-          <path d="M94 0C90 18 86 32 88 50" stroke="#9caf88" stroke-width="2" opacity=".7"/>
-          <ellipse cx="84" cy="26" rx="4.5" ry="2" fill="#aab593" transform="rotate(-20 84 26)"/>
-          <g transform="translate(88,50)">
-            <circle cx="-4" cy="-3" r="3.4" fill="#c7d4e0"/>
-            <circle cx="4" cy="-3" r="3.4" fill="#d7dde8"/>
-            <circle cx="-4" cy="4" r="3.4" fill="#d7dde8"/>
-            <circle cx="4" cy="4" r="3.4" fill="#c7d4e0"/>
-            <circle r="3.2" fill="#eef1f5"/>
-          </g>
-        </g>
-        <g class="strand" style="transform-origin:160px 0px">
-          <path d="M160 0C154 36 148 68 154 106" stroke="#9caf88" stroke-width="2.2" opacity=".75"/>
-          <ellipse cx="148" cy="40" rx="6" ry="2.6" fill="#aab593" transform="rotate(-30 148 40)"/>
-          <ellipse cx="158" cy="72" rx="6" ry="2.6" fill="#aab593" transform="rotate(25 158 72)"/>
-          <g transform="translate(154,106)">
-            <circle r="12" fill="#e7b6ab"/>
-            <circle cx="-6" cy="-5" r="9.5" fill="#eccbc0"/>
-            <circle cx="7" cy="-3" r="8.5" fill="#f3d9d1"/>
-            <circle cx="0" cy="5" r="7" fill="#f6e3dc"/>
-            <circle r="5" fill="#fbf3e6"/>
-          </g>
-        </g>
-        <g class="strand" style="transform-origin:230px 0px">
-          <path d="M230 0C234 18 238 32 234 54" stroke="#9caf88" stroke-width="2" opacity=".7"/>
-          <ellipse cx="240" cy="28" rx="4.5" ry="2" fill="#aab593" transform="rotate(20 240 28)"/>
-          <g transform="translate(234,54)">
-            <circle cx="-4" cy="-3" r="3.4" fill="#d7dde8"/>
-            <circle cx="4" cy="-3" r="3.4" fill="#c7d4e0"/>
-            <circle cx="-4" cy="4" r="3.4" fill="#c7d4e0"/>
-            <circle cx="4" cy="4" r="3.4" fill="#d7dde8"/>
-            <circle r="3.2" fill="#eef1f5"/>
-          </g>
-        </g>
-        <g class="strand" style="transform-origin:284px 0px">
-          <path d="M284 0C288 26 292 50 286 76" stroke="#9caf88" stroke-width="2" opacity=".7"/>
-          <ellipse cx="294" cy="38" rx="5" ry="2.2" fill="#aab593" transform="rotate(22 294 38)"/>
-          <g transform="translate(286,76)">
-            <circle r="9" fill="#e7b6ab"/>
-            <circle cx="-5" cy="-4" r="7" fill="#eccbc0"/>
-            <circle cx="5" cy="-2" r="6.4" fill="#f3d9d1"/>
-            <circle r="3.8" fill="#fbf3e6"/>
-          </g>
-        </g>
-      </svg>
-    </div>
     <div class="bouquet tr"><img src="/assets/rose-bouquet.png" alt="" /></div>
     <div class="bouquet bl"><img src="/assets/rose-bouquet.png" alt="" /></div>
 
@@ -334,7 +183,7 @@ const html = `<!doctype html>
 
     <svg class="crescent reveal" style="animation-delay:0s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M13 2A9 9 0 1 0 13 22 7.2 7.2 0 0 1 13 2Z"/>
-      <path class="spark" d="M19 6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" opacity=".8"/>
+      <path d="M19 6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" opacity=".8"/>
     </svg>
 
     <p class="eyebrow reveal" style="animation-delay:.1s">You are invited to<br>the engagement of</p>
