@@ -5,9 +5,6 @@ import type { Invitation } from "@/lib/supabase";
 import IslamicTemplate from "@/components/templates/IslamicTemplate";
 import IslamicPremiumTemplate from "@/components/templates/IslamicPremiumTemplate";
 import HinduTemplate from "@/components/templates/HinduTemplate";
-import HinduPremiumTemplate from "@/components/templates/HinduPremiumTemplate";
-import HinduCelestialTemplate from "@/components/templates/HinduCelestialTemplate";
-import MountainTemplate from "@/components/templates/MountainTemplate";
 import ChristianTemplate from "@/components/templates/ChristianTemplate";
 import ModernTemplate from "@/components/templates/ModernTemplate";
 
@@ -139,39 +136,12 @@ function renderTemplate(inv: Invitation) {
   };
 
   if (inv.style === "hindu") {
-    if (inv.template_id === "mountain") {
-      return (
-        <MountainTemplate
-          {...sharedProps}
-          groomFamily={data.groomFamily}
-          brideFamily={data.brideFamily}
-          musicUrl={data.musicUrl}
-          endTime={data.endTime}
-        />
-      );
-    }
-    if (inv.template_id === "hindu-premium") {
-      return (
-        <HinduPremiumTemplate
-          {...sharedProps}
-          groomFamily={data.groomFamily}
-          brideFamily={data.brideFamily}
-          musicUrl={data.musicUrl}
-          endTime={data.endTime}
-        />
-      );
-    }
-    if (inv.template_id === "hindu-celestial") {
-      return (
-        <HinduCelestialTemplate
-          {...sharedProps}
-          groomFamily={data.groomFamily}
-          brideFamily={data.brideFamily}
-          musicUrl={data.musicUrl}
-          endTime={data.endTime}
-        />
-      );
-    }
+    // "mountain" / "hindu-premium" / "hindu-celestial" template_ids fall back
+    // to the base HinduTemplate below: their components were referenced here
+    // but never actually committed to the repo, which silently broke every
+    // Vercel deploy from 2026-11-28 onward. See the "mountain" demo at
+    // /templates/mountain (a static HTML page via MountainFrame.tsx) for
+    // what that one was meant to look like -- it was never wired up here.
     return <HinduTemplate {...sharedProps} />;
   }
 

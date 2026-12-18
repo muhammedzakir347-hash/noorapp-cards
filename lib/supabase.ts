@@ -37,7 +37,7 @@ export interface InvitationData {
   quranVerse?: string;
   showHijriDate?: boolean;
   endTime?: string;
-  events?: { name: string; date: string; venue: string }[];
+  events?: { name: string; date: string; time?: string; venue: string }[];
   musicUrl?: string;
   dressCode?: string;
   transport?: string;
