@@ -34,12 +34,14 @@ const html = `<!doctype html>
   }
   *{box-sizing:border-box}
   html,body{margin:0; padding:0}
+  html{ height:100%; background: url('/assets/peony-bg.jpg') center/cover no-repeat fixed; }
   body{
     min-height:100vh;
+    /* Translucent so the real peony photo on <html> shows softly through */
     background:
-      radial-gradient(ellipse 120% 70% at 50% -10%, var(--bokeh) 0%, transparent 60%),
-      radial-gradient(ellipse 100% 60% at 10% 110%, var(--blush-3) 0%, transparent 55%),
-      linear-gradient(160deg, var(--blush-1) 0%, var(--blush-2) 55%, var(--blush-3) 100%);
+      radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,246,228,.85) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 60% at 10% 110%, rgba(201,138,75,.6) 0%, transparent 55%),
+      linear-gradient(160deg, rgba(250,240,218,.9) 0%, rgba(235,203,146,.85) 55%, rgba(201,138,75,.8) 100%);
     color:var(--ink);
     font-family:var(--font-body);
     display:flex;
@@ -82,9 +84,10 @@ const html = `<!doctype html>
 
   .card{position:relative; z-index:1; padding:70px 28px 42px; text-align:center}
 
-  .bouquet{position:absolute; width:150px; z-index:2; pointer-events:none}
-  .bouquet.tr{top:-22px; right:-26px; transform-origin:85% 15%; animation:swayTR 6s ease-in-out infinite}
-  .bouquet.bl{bottom:-18px; left:-26px; transform-origin:85% 15%; animation:swayBL 6s ease-in-out infinite}
+  .bouquet{position:absolute; width:130px; z-index:2; pointer-events:none}
+  .bouquet img{width:100%; height:auto; display:block; filter:drop-shadow(0 4px 10px rgba(74,56,44,.15))}
+  .bouquet.tr{top:-14px; right:-18px; transform-origin:85% 15%; animation:swayTR 6s ease-in-out infinite}
+  .bouquet.bl{bottom:-10px; left:-18px; transform-origin:85% 15%; animation:swayBL 6s ease-in-out infinite}
   @keyframes swayTR{0%,100%{transform:rotate(0deg)} 50%{transform:rotate(2.2deg)}}
   @keyframes swayBL{0%,100%{transform:scaleX(-1) scaleY(-1) rotate(0deg)} 50%{transform:scaleX(-1) scaleY(-1) rotate(2.2deg)}}
 
@@ -94,6 +97,30 @@ const html = `<!doctype html>
   .crescent{width:34px; margin:0 auto 10px; color:var(--gold)}
   .crescent .spark{animation:twinkle 2.4s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:.35} 50%{opacity:1}}
+
+  .photo-locket{width:74px; height:74px; margin:0 auto 10px; border-radius:50%; overflow:hidden; border:2px solid var(--gold); box-shadow:0 2px 10px rgba(74,56,44,.18)}
+  .photo-locket img{width:100%; height:100%; object-fit:cover; display:block}
+
+  .gate{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:
+      radial-gradient(ellipse 120% 70% at 50% -10%, rgba(255,246,228,.9) 0%, transparent 60%),
+      linear-gradient(160deg, rgba(250,240,218,.95) 0%, rgba(235,203,146,.92) 55%, rgba(201,138,75,.9) 100%),
+      url('/assets/peony-bg.jpg') center/cover no-repeat;
+    transition:opacity .7s ease}
+  .gate.closed{opacity:0; pointer-events:none}
+  .gate-inner{text-align:center; padding:0 24px}
+  .gate-crescent{width:30px; margin:0 auto 14px; color:var(--gold); animation:twinkle 2.4s ease-in-out infinite}
+  .gate-names{font-family:var(--font-serif); font-style:italic; font-size:22px; color:var(--ink); margin:0}
+  .gate-tap{margin-top:12px; font-family:var(--font-body); font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); animation:tapPulse 1.8s ease-in-out infinite}
+  @keyframes tapPulse{0%,100%{opacity:.55} 50%{opacity:1}}
+
+  .music-btn{position:fixed; bottom:max(14px, env(safe-area-inset-bottom,0px)); right:max(14px, env(safe-area-inset-right,0px)); z-index:40;
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--gold); background:var(--cream); color:var(--ink);
+    font-size:15px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .music-btn[aria-pressed="true"]{background:var(--gold); color:var(--cream)}
+
+  .reveal, .arch-frame svg, .petal, .garland .strand, .bouquet.tr, .bouquet.bl{ animation-play-state:paused }
+  body.opened .reveal, body.opened .arch-frame svg, body.opened .petal, body.opened .garland .strand, body.opened .bouquet.tr, body.opened .bouquet.bl{ animation-play-state:running }
 
   .eyebrow{font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--ink); line-height:1.6}
 
@@ -105,6 +132,9 @@ const html = `<!doctype html>
   .names .script{display:block; font-family:var(--font-script); font-size:clamp(56px, 15vw, 74px); color:var(--ink)}
   .names .amp{display:block; font-family:var(--font-serif); font-style:italic; font-size:20px; color:var(--gold); margin:2px 0}
   .names .serif{display:block; font-family:var(--font-serif); font-weight:500; letter-spacing:1px; font-size:clamp(30px, 8vw, 38px); color:var(--ink)}
+
+  .hero-couple{width:min(78%, 220px); margin:18px auto 0}
+  .hero-couple img{width:100%; height:auto; display:block; filter:drop-shadow(0 6px 16px rgba(74,56,44,.18))}
 
   .arabic-title{margin-top:24px; font-family:var(--font-arabic); font-size:28px; color:var(--ink); line-height:1.4}
 
@@ -120,6 +150,10 @@ const html = `<!doctype html>
   .venue svg{width:17px; height:17px; color:var(--ink); margin-bottom:6px}
   .venue .name{font-family:var(--font-arabic); font-size:18px; color:var(--ink)}
   .venue .city{font-family:var(--font-body); font-size:12px; color:var(--ink); opacity:.75; margin-top:2px; letter-spacing:.5px}
+  .venue .directions{display:inline-block; margin-top:8px; font-family:var(--font-body); font-size:11px; letter-spacing:.4px; color:var(--gold); text-decoration:underline; text-underline-offset:2px}
+
+  .hero-rings{width:92px; margin:0 auto; opacity:.95}
+  .hero-rings img{width:100%; height:auto; display:block; filter:drop-shadow(0 3px 8px rgba(74,56,44,.15))}
 
   .flourish{margin:20px auto 14px; width:140px; color:var(--gold); opacity:.85}
   .flourish svg{width:100%; height:auto; display:block}
@@ -128,6 +162,19 @@ const html = `<!doctype html>
   .sendoff svg{width:11px; height:11px; color:var(--gold)}
 
   .note{margin-top:24px; font-family:var(--font-body); font-size:10.5px; letter-spacing:.3px; color:var(--ink); opacity:.55}
+
+  .garland{position:absolute; top:-26px; left:0; width:100%; z-index:3; pointer-events:none}
+  .garland svg{width:100%; height:auto; display:block}
+  .garland .strand{animation:sway 7.5s ease-in-out infinite}
+  .garland .strand:nth-child(2){animation-duration:9s; animation-delay:-1.5s}
+  .garland .strand:nth-child(3){animation-duration:10s; animation-delay:-3s}
+  .garland .strand:nth-child(4){animation-duration:8.3s; animation-delay:-2.2s}
+  .garland .strand:nth-child(5){animation-duration:8.8s; animation-delay:-4s}
+  @keyframes sway{0%,100%{transform:rotate(-1.6deg)} 50%{transform:rotate(1.6deg)}}
+
+  .scratch{position:relative; width:136px; height:38px; margin:4px auto 0}
+  .scratch .revealed{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-body); font-variant-numeric:tabular-nums; font-size:14px; font-weight:600; letter-spacing:.5px; color:var(--ink)}
+  .scratch canvas{position:absolute; inset:0; width:100%; height:100%; border-radius:8px; touch-action:none; cursor:pointer}
 
   .countdown{margin-top:20px; display:flex; justify-content:center; gap:18px}
   .cd-unit{display:flex; flex-direction:column; align-items:center; min-width:44px}
@@ -138,13 +185,26 @@ const html = `<!doctype html>
     .reveal{ animation:none; opacity:1; transform:none }
     .arch-frame svg{ animation:none; opacity:1; transform:none }
     .petal{ display:none }
-    .bouquet.tr, .bouquet.bl, .crescent .spark{ animation:none }
+    .bouquet.tr, .bouquet.bl, .crescent .spark, .garland .strand, .gate-crescent, .gate-tap{ animation:none }
     .bouquet.bl{ transform:scaleX(-1) scaleY(-1) }
   }
   @media (max-width:380px){ .card{ padding:60px 18px 34px } .details{ gap:16px } .bouquet{ width:110px } }
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the invitation">
+  <div class="gate-inner">
+    <svg class="gate-crescent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 2A9 9 0 1 0 13 22 7.2 7.2 0 0 1 13 2Z"/>
+    </svg>
+    <p class="gate-names">Thashreefa <i>&amp;</i> Zabeer</p>
+    <p class="gate-tap">Tap to open</p>
+  </div>
+</div>
+
+<audio id="bg-music" loop preload="none" src="/assets/invite-music.mp3"></audio>
+<button class="music-btn" id="music-btn" type="button" aria-label="Toggle music" aria-pressed="false">&#9834;</button>
+
 <div class="bokeh" aria-hidden="true">
   <span style="width:140px;height:140px; top:4%; left:62%"></span>
   <span style="width:90px;height:90px; top:18%; left:8%"></span>
@@ -206,48 +266,71 @@ const html = `<!doctype html>
   </div>
 
   <div class="card">
-    <svg class="bouquet tr" viewBox="0 0 150 150" fill="none" aria-hidden="true">
-      <g stroke="#c9974f" stroke-width="1" opacity=".55">
-        <path d="M140 10 C 125 28 108 40 86 48"/>
-        <path d="M140 10 C 132 30 122 48 100 64"/>
-        <path d="M140 10 C 146 26 148 44 138 62"/>
-        <path d="M140 10 C 118 18 100 20 78 32"/>
-      </g>
-      <g fill="#e7b6ab">
-        <circle cx="86" cy="48" r="9"/><circle cx="100" cy="64" r="7.5"/><circle cx="78" cy="32" r="7"/>
-        <circle cx="62" cy="54" r="6"/><circle cx="118" cy="30" r="6.5"/>
-      </g>
-      <g fill="#fbf3e6" stroke="#c9974f" stroke-width=".5">
-        <circle cx="70" cy="44" r="5"/><circle cx="92" cy="62" r="4.2"/><circle cx="50" cy="60" r="4"/>
-        <circle cx="128" cy="40" r="4.4"/><circle cx="138" cy="60" r="3.6"/>
-      </g>
-      <g fill="#aab593" opacity=".8">
-        <ellipse cx="60" cy="68" rx="6" ry="2.6" transform="rotate(-30 60 68)"/>
-        <ellipse cx="108" cy="72" rx="6" ry="2.6" transform="rotate(20 108 72)"/>
-        <ellipse cx="128" cy="52" rx="5" ry="2.2" transform="rotate(-10 128 52)"/>
-      </g>
-    </svg>
-    <svg class="bouquet bl" viewBox="0 0 150 150" fill="none" aria-hidden="true">
-      <g stroke="#c9974f" stroke-width="1" opacity=".55">
-        <path d="M140 10 C 125 28 108 40 86 48"/>
-        <path d="M140 10 C 132 30 122 48 100 64"/>
-        <path d="M140 10 C 146 26 148 44 138 62"/>
-        <path d="M140 10 C 118 18 100 20 78 32"/>
-      </g>
-      <g fill="#e7b6ab">
-        <circle cx="86" cy="48" r="9"/><circle cx="100" cy="64" r="7.5"/><circle cx="78" cy="32" r="7"/>
-        <circle cx="62" cy="54" r="6"/><circle cx="118" cy="30" r="6.5"/>
-      </g>
-      <g fill="#fbf3e6" stroke="#c9974f" stroke-width=".5">
-        <circle cx="70" cy="44" r="5"/><circle cx="92" cy="62" r="4.2"/><circle cx="50" cy="60" r="4"/>
-        <circle cx="128" cy="40" r="4.4"/><circle cx="138" cy="60" r="3.6"/>
-      </g>
-      <g fill="#aab593" opacity=".8">
-        <ellipse cx="60" cy="68" rx="6" ry="2.6" transform="rotate(-30 60 68)"/>
-        <ellipse cx="108" cy="72" rx="6" ry="2.6" transform="rotate(20 108 72)"/>
-        <ellipse cx="128" cy="52" rx="5" ry="2.2" transform="rotate(-10 128 52)"/>
-      </g>
-    </svg>
+    <div class="garland reveal" style="animation-delay:0s" aria-hidden="true">
+      <svg viewBox="0 0 320 140" fill="none">
+        <g class="strand" style="transform-origin:36px 0px">
+          <path d="M36 0C30 24 26 46 30 72" stroke="#9caf88" stroke-width="2" opacity=".7"/>
+          <ellipse cx="26" cy="34" rx="5" ry="2.2" fill="#aab593" transform="rotate(-25 26 34)"/>
+          <ellipse cx="32" cy="56" rx="5" ry="2.2" fill="#aab593" transform="rotate(20 32 56)"/>
+          <g transform="translate(30,72)">
+            <circle r="10" fill="#e7b6ab"/>
+            <circle cx="-5" cy="-4" r="8" fill="#eccbc0"/>
+            <circle cx="6" cy="-2" r="7" fill="#f3d9d1"/>
+            <circle r="4.2" fill="#fbf3e6"/>
+          </g>
+        </g>
+        <g class="strand" style="transform-origin:94px 0px">
+          <path d="M94 0C90 18 86 32 88 50" stroke="#9caf88" stroke-width="2" opacity=".7"/>
+          <ellipse cx="84" cy="26" rx="4.5" ry="2" fill="#aab593" transform="rotate(-20 84 26)"/>
+          <g transform="translate(88,50)">
+            <circle cx="-4" cy="-3" r="3.4" fill="#c7d4e0"/>
+            <circle cx="4" cy="-3" r="3.4" fill="#d7dde8"/>
+            <circle cx="-4" cy="4" r="3.4" fill="#d7dde8"/>
+            <circle cx="4" cy="4" r="3.4" fill="#c7d4e0"/>
+            <circle r="3.2" fill="#eef1f5"/>
+          </g>
+        </g>
+        <g class="strand" style="transform-origin:160px 0px">
+          <path d="M160 0C154 36 148 68 154 106" stroke="#9caf88" stroke-width="2.2" opacity=".75"/>
+          <ellipse cx="148" cy="40" rx="6" ry="2.6" fill="#aab593" transform="rotate(-30 148 40)"/>
+          <ellipse cx="158" cy="72" rx="6" ry="2.6" fill="#aab593" transform="rotate(25 158 72)"/>
+          <g transform="translate(154,106)">
+            <circle r="12" fill="#e7b6ab"/>
+            <circle cx="-6" cy="-5" r="9.5" fill="#eccbc0"/>
+            <circle cx="7" cy="-3" r="8.5" fill="#f3d9d1"/>
+            <circle cx="0" cy="5" r="7" fill="#f6e3dc"/>
+            <circle r="5" fill="#fbf3e6"/>
+          </g>
+        </g>
+        <g class="strand" style="transform-origin:230px 0px">
+          <path d="M230 0C234 18 238 32 234 54" stroke="#9caf88" stroke-width="2" opacity=".7"/>
+          <ellipse cx="240" cy="28" rx="4.5" ry="2" fill="#aab593" transform="rotate(20 240 28)"/>
+          <g transform="translate(234,54)">
+            <circle cx="-4" cy="-3" r="3.4" fill="#d7dde8"/>
+            <circle cx="4" cy="-3" r="3.4" fill="#c7d4e0"/>
+            <circle cx="-4" cy="4" r="3.4" fill="#c7d4e0"/>
+            <circle cx="4" cy="4" r="3.4" fill="#d7dde8"/>
+            <circle r="3.2" fill="#eef1f5"/>
+          </g>
+        </g>
+        <g class="strand" style="transform-origin:284px 0px">
+          <path d="M284 0C288 26 292 50 286 76" stroke="#9caf88" stroke-width="2" opacity=".7"/>
+          <ellipse cx="294" cy="38" rx="5" ry="2.2" fill="#aab593" transform="rotate(22 294 38)"/>
+          <g transform="translate(286,76)">
+            <circle r="9" fill="#e7b6ab"/>
+            <circle cx="-5" cy="-4" r="7" fill="#eccbc0"/>
+            <circle cx="5" cy="-2" r="6.4" fill="#f3d9d1"/>
+            <circle r="3.8" fill="#fbf3e6"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="bouquet tr"><img src="/assets/rose-bouquet.png" alt="" /></div>
+    <div class="bouquet bl"><img src="/assets/rose-bouquet.png" alt="" /></div>
+
+    <div class="photo-locket reveal" style="animation-delay:.08s">
+      <img src="/assets/peony-accent.jpg" alt="" />
+    </div>
 
     <svg class="crescent reveal" style="animation-delay:0s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M13 2A9 9 0 1 0 13 22 7.2 7.2 0 0 1 13 2Z"/>
@@ -268,13 +351,20 @@ const html = `<!doctype html>
       <span class="serif">ZABEER</span>
     </div>
 
+    <div class="hero-couple reveal" style="animation-delay:.38s">
+      <img src="/assets/couple-hero.jpg" alt="" />
+    </div>
+
     <p class="arabic-title reveal" style="animation-delay:.45s">خِطْبَتُنا</p>
 
     <div class="details reveal" style="animation-delay:.55s">
       <div class="detail">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
         <span class="ar">الأحد</span>
-        <span class="num">20 | 12 | 2026</span>
+        <div class="scratch" id="scratch-date">
+          <div class="revealed">20 | 12 | 2026</div>
+          <canvas id="scratch-canvas" aria-label="Scratch to reveal the date"></canvas>
+        </div>
       </div>
       <div class="sep"></div>
       <div class="detail">
@@ -286,14 +376,19 @@ const html = `<!doctype html>
 
     <div class="venue reveal" style="animation-delay:.65s">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-7.1 7-12a7 7 0 1 0-14 0c0 4.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
-      <div class="name">Bantwal Garden</div>
-      <div class="city">BANTWAL</div>
+      <div class="name">Bantwal Gardens</div>
+      <div class="city">BANTWAL, KARNATAKA</div>
+      <a class="directions" href="https://maps.app.goo.gl/swozrajHrFskRRos7" target="_blank" rel="noopener noreferrer">Get Directions →</a>
     </div>
 
     <div class="countdown reveal" style="animation-delay:.73s">
       <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
       <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Hrs</span></div>
       <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Mins</span></div>
+    </div>
+
+    <div class="hero-rings reveal" style="animation-delay:.78s">
+      <img src="/assets/hands-rings.png" alt="" />
     </div>
 
     <div class="flourish reveal" style="animation-delay:.82s">
@@ -327,6 +422,111 @@ const html = `<!doctype html>
   }
   tick();
   setInterval(tick, 60000);
+})();
+
+(function(){
+  try {
+    var canvas = document.getElementById('scratch-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.style.display = 'none'; return; }
+    var dpr = window.devicePixelRatio || 1;
+    var cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+    ctx.scale(dpr, dpr);
+
+    function paintFoil(){
+      var g = ctx.createLinearGradient(0, 0, cssW, cssH);
+      g.addColorStop(0, '#e6c99a');
+      g.addColorStop(1, '#c9974f');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cssW, cssH);
+      ctx.fillStyle = '#4a382c';
+      ctx.font = '600 9px Jost, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SCRATCH TO REVEAL', cssW / 2, cssH / 2);
+    }
+    paintFoil();
+
+    var scratching = false;
+    var cleared = false;
+
+    function pos(e){
+      var r = canvas.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    }
+    function scratchAt(x, y){
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    function checkCleared(){
+      if (cleared) return;
+      var img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      var total = 0, transparent = 0;
+      for (var i = 3; i < img.length; i += 4 * 37) {
+        total++;
+        if (img[i] < 40) transparent++;
+      }
+      if (total && transparent / total > 0.45) {
+        cleared = true;
+        canvas.style.transition = 'opacity .5s ease';
+        canvas.style.opacity = '0';
+        setTimeout(function(){ canvas.style.display = 'none'; }, 520);
+      }
+    }
+    function start(e){ scratching = true; var p = pos(e); scratchAt(p[0], p[1]); }
+    function move(e){ if (!scratching) return; var p = pos(e); scratchAt(p[0], p[1]); checkCleared(); }
+    function end(){ scratching = false; checkCleared(); }
+
+    canvas.addEventListener('pointerdown', start);
+    canvas.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+  } catch (err) {
+    var c = document.getElementById('scratch-canvas');
+    if (c) c.style.display = 'none';
+  }
+})();
+
+(function(){
+  var gate = document.getElementById('gate');
+  var audio = document.getElementById('bg-music');
+  var musicBtn = document.getElementById('music-btn');
+  if (!gate) return;
+
+  function openInvitation(){
+    document.body.classList.add('opened');
+    gate.classList.add('closed');
+    if (audio) {
+      audio.play().then(function(){
+        if (musicBtn) musicBtn.setAttribute('aria-pressed', 'true');
+      }).catch(function(){});
+    }
+    setTimeout(function(){ gate.style.display = 'none'; }, 750);
+    gate.removeEventListener('click', openInvitation);
+    gate.removeEventListener('keydown', onGateKey);
+  }
+  function onGateKey(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); }
+  }
+  gate.addEventListener('click', openInvitation);
+  gate.addEventListener('keydown', onGateKey);
+
+  if (musicBtn && audio) {
+    musicBtn.addEventListener('click', function(){
+      if (audio.paused) {
+        audio.play().then(function(){ musicBtn.setAttribute('aria-pressed', 'true'); }).catch(function(){});
+      } else {
+        audio.pause();
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+    });
+  }
 })();
 </script>
 </body>
