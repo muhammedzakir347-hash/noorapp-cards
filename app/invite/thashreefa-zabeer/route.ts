@@ -280,7 +280,7 @@ const html = `<!doctype html>
       <div class="detail">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
         <span class="ar">الوقت</span>
-        <span class="num">To follow</span>
+        <span class="num">11:00 AM</span>
       </div>
     </div>
 
@@ -312,7 +312,7 @@ const html = `<!doctype html>
 
 <script>
 (function(){
-  var target = new Date('2026-12-20T00:00:00+05:30').getTime();
+  var target = new Date('2026-12-20T11:00:00+05:30').getTime();
   function tick(){
     var diff = Math.max(0, target - Date.now());
     var d = Math.floor(diff / 86400000);
